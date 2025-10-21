@@ -1,0 +1,32 @@
+[project]
+name = "the-ai-course-architect"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "LilChucky",email = "karolflam@hotmail.gr"}
+]
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "dotenv (>=0.9.9,<0.10.0)",
+    "toml (>=0.10.2,<0.11.0)",
+    "langchain-openai (>=0.3.35,<0.4.0)",
+    "langchain-core (>=0.3.78,<0.4.0)",
+    "langchain-neo4j (>=0.5.0,<0.6.0)",
+    "wikipedia (>=1.4.0,<2.0.0)",
+    "langgraph (>=0.6.8,<0.7.0)",
+    "chainlit (>=2.8.3,<3.0.0)",
+    "pytest (>=8.4.2,<9.0.0)"
+]
+
+[tool.poetry]
+name = "the-ai-course-architect"
+version = "0.1.0"
+description = ""
+authors = ["LilChucky <karolflam@hotmail.gr>"]
+readme = "README.md"
+packages = [{include = "the_ai_course_architect", from = "src"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

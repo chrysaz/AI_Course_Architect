@@ -1,0 +1,37 @@
+# Use official Python 3.12 slim image
+FROM python:3.12-slim
+
+# Set environment variables to avoid interactive prompts
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+ENV PATH="/root/.local/bin:$PATH"
+
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    curl build-essential && \
+    apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# Install Poetry 2.2.0
+RUN curl -sSL https://install.python-poetry.org | POETRY_VERSION=2.2.0 python3 -
+
+# Set working directory
+WORKDIR /app
+
+# Copy project files
+COPY pyproject.toml poetry.lock* README.md  ./
+COPY src ./src
+COPY config ./config
+COPY outputs ./outputs
+
+
+# Install dependencies (without creating venv inside container)
+RUN poetry config virtualenvs.create false \
+    && poetry install --no-interaction --no-ansi
+
+# Expose default chainlit port
+EXPOSE 8000
+
+# Run Streamlit app
+
+CMD ["poetry", "run", "chainlit", "run", "src/the_ai_course_architect/app.py", "--host", "0.0.0.0", "--port", "8000"]

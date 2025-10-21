@@ -1,0 +1,9 @@
+[project]
+enable_telemetry = false
+
+[UI]
+name = "The AI Course Architect"
+
+[session]
+timeout = 3600  # 1 hour in seconds
+max_http_buffer_size = 1000000000
